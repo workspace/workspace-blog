@@ -6,9 +6,16 @@ import Datetime from "./Datetime.astro";
 
 type Props = {
   variant?: "h2" | "h3";
+  enableTransition?: boolean;
 } & CollectionEntry<"posts">;
 
-const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+const {
+  variant: Heading = "h2",
+  enableTransition = true,
+  id,
+  data,
+  filePath,
+} = Astro.props;
 
 const { title, description, ...props } = data;
 ---
@@ -22,9 +29,13 @@ const { title, description, ...props } = data;
       "focus-visible:no-underline focus-visible:underline-offset-0",
     ]}
   >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
+    {
+      enableTransition ? (
+        <Heading transition:name={toTransitionName(id)}>{title}</Heading>
+      ) : (
+        <Heading>{title}</Heading>
+      )
+    }
   </a>
   <Datetime {...props} />
   <p>{description}</p>

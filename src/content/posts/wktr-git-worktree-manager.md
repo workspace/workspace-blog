@@ -3,6 +3,7 @@ author: "Kimin Ryu"
 pubDatetime: 2026-03-14T13:18:33.000Z
 modDatetime: 2026-03-15T18:03:52.000Z
 title: "WKTR — Git Worktree를 시각적으로 관리하는 데스크탑 앱"
+metaTitle: "WKTR — Git Worktree 관리 데스크탑 앱 개발기"
 featured: true
 draft: false
 tags:
@@ -14,7 +15,7 @@ tags:
   - "Git"
   - "Desktop App"
 ogImage: "../../assets/images/posts/2026/03/og-image.png"
-description: "거대한 프로젝트에서 브랜치 전환할 때마다 IDE가 뻗어서 알게 된 Git Worktree. 터미널로 관리하기 번거로워서 React + Tauri로 네오브루탈리즘 디자인의 데스크탑 앱을 만들었다."
+description: "React + Tauri + 네오브루탈리즘 디자인으로 만든 Git Worktree 관리 데스크탑 앱 WKTR 개발기. 바이브 코딩과 AI 시대의 진입 장벽에 대한 생각."
 ---
 ![WKTR — Git Worktree를 시각적으로 관리하는 데스크탑 앱](../../assets/images/posts/2026/03/og-image.png)
 

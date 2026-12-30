@@ -31,6 +31,7 @@ export default {
   home: {
     socialLinks: "소셜 링크",
     featured: "추천 글",
+    popularPosts: "인기글",
     recentPosts: "최신 글",
     allPosts: "모든 글 보기",
   },

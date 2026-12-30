@@ -30,6 +30,7 @@ export interface UIStrings {
   home: {
     socialLinks: string;
     featured: string;
+    popularPosts: string;
     recentPosts: string;
     allPosts: string;
   };

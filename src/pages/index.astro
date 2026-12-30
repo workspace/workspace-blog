@@ -10,6 +10,7 @@ import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getPopularPosts } from "@/utils/getPopularPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -20,8 +21,9 @@ const t = useTranslations(locale);
 
 const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const popularPosts = await getPopularPosts(posts, 5);
+const recentPosts = sortedPosts.slice(0, postsConfig.perIndex);
+const recentPostIds = new Set(recentPosts.map(({ id }) => id));
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
@@ -110,20 +112,24 @@ const homePath = getRelativeLocaleUrl(locale, "");
     </section>
 
     {
-      featuredPosts.length > 0 && (
+      popularPosts.length > 0 && (
         <section
-          id="featured"
+          id="popular-posts"
           class:list={[
             "pt-12 pb-6",
             { "border-border border-b": recentPosts.length > 0 },
           ]}
         >
           <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.featured}
+            {t.home.popularPosts}
           </h2>
           <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
+            {popularPosts.map(data => (
+              <Card
+                variant="h3"
+                enableTransition={!recentPostIds.has(data.id)}
+                {...data}
+              />
             ))}
           </ul>
         </section>
@@ -137,7 +143,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
             {t.home.recentPosts}
           </h2>
           <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+            {recentPosts.map(data => (
               <Card variant="h3" {...data} />
             ))}
           </ul>
