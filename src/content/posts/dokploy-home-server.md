@@ -3,7 +3,7 @@ author: "Kimin Ryu"
 pubDatetime: 2026-12-30T06:10:00.000Z
 title: "Dokploy 도입기: Portainer를 떠나 AI 에이전트와 함께 배포하는 홈서버로"
 featured: false
-draft: true
+draft: false
 tags:
   - "개발"
   - "홈서버"

@@ -3,7 +3,7 @@ author: "Kimin Ryu"
 pubDatetime: 2026-12-30T06:00:00.000Z
 title: "Incus로 홈서버 갈아타기: Proxmox 대신 Incus를 선택한 이유"
 featured: false
-draft: true
+draft: false
 tags:
   - "개발"
   - "홈서버"

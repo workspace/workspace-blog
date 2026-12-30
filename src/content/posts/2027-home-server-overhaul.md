@@ -3,7 +3,7 @@ author: "Kimin Ryu"
 pubDatetime: 2026-12-30T06:20:00.000Z
 title: "2027 홈서버 개편 작업: 어쩌다 보니 매년 연말마다 서버를 갈아엎는 사람"
 featured: false
-draft: true
+draft: false
 tags:
   - "개발"
   - "홈서버"
