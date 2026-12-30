@@ -3,7 +3,6 @@ import baselineData from "@/data/popular-baseline.json";
 import { getPostSlug } from "./getPostPaths";
 import { getSortedPosts } from "./getSortedPosts";
 
-const DEFAULT_UMAMI_URL = "https://analytics.home.ryukim.in";
 const DEFAULT_UMAMI_WEBSITE_ID = "4ca34c58-ca13-4291-8094-356b899b0102";
 const REQUEST_TIMEOUT_MS = 10_000;
 
@@ -75,20 +74,20 @@ async function fetchUmamiMetrics(
 async function fetchUmamiPostViews(): Promise<Map<string, number>> {
   const views = new Map<string, number>();
 
-  const umamiUrl = (
-    process.env.UMAMI_URL?.trim() || DEFAULT_UMAMI_URL
-  ).replace(/\/+$/, "");
+  const rawUmamiUrl = process.env.UMAMI_URL?.trim();
   const websiteId =
     process.env.UMAMI_WEBSITE_ID?.trim() || DEFAULT_UMAMI_WEBSITE_ID;
   const username = process.env.UMAMI_USERNAME?.trim();
   const password = process.env.UMAMI_PASSWORD?.trim();
 
-  if (!username || !password) {
+  if (!rawUmamiUrl || !username || !password) {
     logWarn(
-      "UMAMI_USERNAME or UMAMI_PASSWORD not set; using Search Console baseline only."
+      "UMAMI_URL, UMAMI_USERNAME, or UMAMI_PASSWORD not set; using Search Console baseline only."
     );
     return views;
   }
+
+  const umamiUrl = rawUmamiUrl.replace(/\/+$/, "");
 
   try {
     const loginRes = await fetch(`${umamiUrl}/api/auth/login`, {
