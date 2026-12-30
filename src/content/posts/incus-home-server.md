@@ -97,6 +97,10 @@ incus list
 incus exec home-infra -- bash
 ```
 
+참고로 Incus도 공식 Web UI를 제공하지만, 초기 접속 시 브라우저 클라이언트 인증서(`.crt` 신뢰 등록 + `.pfx` 키체인 가져오기) 설정 과정을 거쳐야 한다. 실제로는 이 인증서 세팅을 번거롭게 맞추기보다 `incus` CLI 중심으로 운영하는 편이 훨씬 단순하고 빨랐다.
+
+![Incus Web UI 초기 설정 화면: 브라우저 클라이언트 인증서 생성 및 macOS 키체인 등록 안내](../../assets/images/posts/2026/12/incus-ui-cert-setup.jpg)
+
 ---
 
 ## 마무리

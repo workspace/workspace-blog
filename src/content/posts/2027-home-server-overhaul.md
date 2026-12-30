@@ -86,6 +86,8 @@ Dokploy의 장점과 Portainer와의 비교, MCP 활용 경험은 [Dokploy 도�
 
 ![Ghost에서 AstroPaper 정적 사이트로 전환한 개인 블로그(workspace.ryukim.in) 메인 화면과 자동화된 인기글 Top 5](../../assets/images/posts/2026/12/astropaper-blog-screenshot.png)
 
+![Dokploy 위에 셀프호스팅한 Umami 웹 애널리틱스 대시보드 (계정 정보 블러 처리)](../../assets/images/posts/2026/12/umami-dashboard.png)
+
 ### 5. 기존 Proxmox 서버 퇴역 및 단일 노드화
 
 남아 있던 서비스들을 모두 새 Dokploy VM으로 이관하고, 사용하지 않던 옛 터널 규칙과 컨테이너를 정리한 뒤 기존 Proxmox 미니PC는 깔끔하게 퇴역·매각했다. 이제 집에는 미니PC 딱 1대만 조용히 돌아간다.
