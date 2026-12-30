@@ -55,15 +55,15 @@ Docker와 Traefik을 기반으로 동작하며, 웹 대시보드에서 다음 �
 
 Portainer를 오래 쓰다 보면 은근히 신경 쓰이는 지점이 있다. 바로 **Community Edition(CE)과 Business Edition(BE)의 기능 분리**다.
 
-Portainer는 기본적인 컨테이너 관리는 무료로 제공하지만, RBAC, 고급 감사 로그, 일부 GitOps·자동화 관련 기능 등 운영이 조금만 본격화되면 유료 플랜(Business Edition)의 벽을 마주하게 된다. 홈서버 사용자 입장에서는 3노드 무료 라이선스 신청 같은 번거로운 절차를 거치거나, 기능 제한을 감수해야 하는 경우가 생긴다.
+Portainer는 기본적인 컨테이너 관리는 무료로 제공하지만, **GitHub push 기반 자동 배포(웹훅/GitOps 자동화)**를 비롯해 RBAC, 고급 감사 로그 등 운영이 조금만 본격화되면 유료 플랜(Business Edition)의 벽을 마주하게 된다. 홈서버에서 코드를 푸시할 때마다 자동으로 배포되게 만들려고 해도 Community Edition에서는 이 기능이 막혀 있어, 결국 GitHub Actions로 이미지를 빌드해 GHCR에 올리고 별도 트리거를 붙이는 등 배포 환경을 세팅하는 데 번거로움이 컸다.
 
-반면 **Dokploy는 오픈소스 프로젝트로, 셀프호스팅 환경에서 핵심 기능을 유료 티어로 막아두지 않고 무료로 사용할 수 있다.** GitHub 연동, Docker Compose 배포, Traefik 기반 도메인·SSL 관리, 백업, 그리고 앞서 언급한 내장 MCP까지 홈서버 운영에 필요한 기능을 페이월 걱정 없이 그대로 쓸 수 있다는 점이 큰 매력이다.
+반면 **Dokploy는 오픈소스 프로젝트로, 셀프호스팅 환경에서 핵심 기능을 유료 티어로 막아두지 않고 무료로 사용할 수 있다.** GitHub 연동과 push 기반 자동 배포, Docker Compose 배포, Traefik 기반 도메인·SSL 관리, 백업, 그리고 앞서 언급한 내장 MCP까지 홈서버 운영에 필요한 기능을 페이월 걱정 없이 그대로 쓸 수 있다는 점이 큰 매력이다.
 
 | 비교 항목 | Portainer (CE) | Dokploy |
 | --- | --- | --- |
 | **라이선스 / 기능 제한** | CE / Business Edition 기능 분리 | 셀프호스팅 핵심 기능 무료 (오픈소스) |
 | **역할 범위** | 컨테이너·스택 관리 중심 (프록시 별도 구성) | 빌드 + 배포 + Traefik 프록시 + SSL 통합 PaaS |
-| **Git 빌드 & 배포** | 제한적 (별도 CI/CD 파이프라인 병행 필요) | GitHub App 기반 네이티브 빌드·배포 |
+| **GitHub push 자동 배포** | 유료(Business Edition) 기능 — 별도 우회 세팅 번거로움 | 무료 기본 제공 (GitHub App / 웹훅 네이티브 지원) |
 | **AI 에이전트 연동** | 공식 내장 MCP 없음 | 내장 MCP 서버(`/api/mcp`, OAuth) 기본 제공 |
 
 ---

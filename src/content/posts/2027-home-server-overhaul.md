@@ -76,7 +76,7 @@ description: "매년 연말연시만 되면 어김없이 찾아오는 홈서버 
 
 ### 2. 배포 플랫폼: Portainer + NPM → Dokploy 통합
 
-기존에 Portainer와 Nginx Proxy Manager로 나뉘어 있던 앱 배포와 리버스 프록시를 **Dokploy** 하나로 통합했다.
+기존에 Portainer와 Nginx Proxy Manager로 나뉘어 있던 앱 배포와 리버스 프록시를 **Dokploy** 하나로 통합했다. 특히 Portainer Community Edition에서는 GitHub push 기반 자동 배포가 유료 기능이라 배포 환경을 따로 우회 세팅해야 하는 번거로움이 컸는데, Dokploy는 이를 무료로 기본 제공해 훨씬 단순해졌다.
 
 - **외부 공개 서비스**: Cloudflare Tunnel의 와일드카드 규칙으로 `dokploy` VM의 Traefik에 연결해, 포트 포워딩 없이 안전하게 서비스한다.
 - **내부 전용 서비스**: Cloudflare Tunnel에 등록하지 않아 외부 접근을 원천 차단하고, 내부 DNS와 Traefik의 **Cloudflare DNS-01 챌린지**를 조합해 내부망에서도 정식 Let's Encrypt HTTPS 인증서를 자동으로 발급받도록 했다.
