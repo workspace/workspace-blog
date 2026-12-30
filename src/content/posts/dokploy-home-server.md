@@ -72,13 +72,7 @@ Portainer는 기본적인 컨테이너 관리는 무료로 제공하지만, **Gi
 
 이번 개편에서는 Incus 위에 독립된 **KVM VM**을 하나 만들고, 그 안에 Dokploy를 올려 모든 웹 앱과 Compose 서비스를 통합했다.
 
-```text
-[ 외부 트래픽 ] ──▶ Cloudflare Tunnel ──┐
-                                        ├──▶ [ KVM VM: Dokploy + Traefik ] ──▶ 각 앱 / Compose 서비스
-[ 내부망 / VPN ] ──▶ 내부 DNS ──────────┘
-                                        ▲
-[ AI 에이전트 ] ──── 내장 MCP (내부 전용) ┘
-```
+![Dokploy와 내장 MCP 기반 AI 에이전트 배포 및 Traefik 라우팅 흐름](../../assets/images/posts/2026/12/dokploy-mcp-flow.png)
 
 도입 과정에서 신경 쓴 보안·운영 포인트는 세 가지다.
 

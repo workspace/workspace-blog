@@ -48,21 +48,7 @@ description: "매년 연말연시만 되면 어김없이 찾아오는 홈서버 
 
 개편의 핵심은 **Incus 기반 3분리 아키텍처**와 **Dokploy 기반 앱 플랫폼 통합**이다.
 
-```text
-[ 외부 인터넷 ] ──▶ Cloudflare Tunnel (<tunnel-name>) ──┐
-                                                        ▼
-[ 외부 기기 (VPN) ] ──▶ [ LXC: tailscale ] ──▶ [ LXC: home-infra ]
-                         (서브넷 라우터)        (AdGuard Home + cloudflared)
-                                                        │
-                                                        ▼
-                                               [ KVM VM: dokploy ]
-                                               (Dokploy + Traefik + Docker)
-                                                        │
-                                      ┌─────────────────┴─────────────────┐
-                                      ▼                                   ▼
-                              [ 외부 공개 서비스 ]                [ 내부 전용 서비스 ]
-                              (블로그, 개인 웹 앱)                (관리 패널, 내부 대시보드)
-```
+![2027 홈서버 개편 Before vs After 아키텍처 비교](../../assets/images/posts/2026/12/2027-home-server-before-after.png)
 
 ### 1. 가상화 계층: Proxmox → Incus 3분리
 
@@ -97,6 +83,8 @@ Dokploy의 장점과 Portainer와의 비교, MCP 활용 경험은 [Dokploy 도�
 - **콘텐츠 이관과 테마 선정**: 기존 Ghost에서 포스트 19편, 태그 12개, 이미지 121개를 추출했다. 홈서버에 Starlight Blog와 AstroPaper 데모를 나란히 띄워 비교한 끝에, 블로그 본연의 가독성과 구조가 깔끔한 **AstroPaper**를 선택했다.
 - **SEO 보존**: 기존 Ghost URL 구조로 들어오는 검색 트래픽이 깨지지 않도록 Nginx에서 **301 리다이렉트**를 설정하고, `sitemap-index.xml`을 다시 제출해 검색 색인을 유지했다.
 - **Umami 셀프호스팅 & 인기글 자동화**: GA4 대신 Dokploy 위에 **Umami(PostgreSQL)**를 직접 띄웠다. Traefik 라우팅으로 외부에는 `/script.js`와 `/api/send`만 허용하고 대시보드와 관리자 API는 내부 전용으로 격리했다. 여기에 Search Console 최근 12개월 클릭 수와 Umami 조회수를 합산해 기존 Featured 영역을 **인기글 Top 5**로 교체했고, `systemd` 타이머로 매일 새벽 4시(KST)마다 자동 재빌드되도록 구성했다.
+
+![Ghost에서 AstroPaper 정적 사이트로 전환한 개인 블로그(workspace.ryukim.in) 메인 화면과 자동화된 인기글 Top 5](../../assets/images/posts/2026/12/astropaper-blog-screenshot.png)
 
 ### 5. 기존 Proxmox 서버 퇴역 및 단일 노드화
 

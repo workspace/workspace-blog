@@ -44,6 +44,8 @@ description: "호스트에 Docker와 인프라가 뒤섞여 있던 홈서버를 
 | **자동화 / AI 친화성** | API/CLI가 이원화되어 스크립팅 번거로움 | CLI·REST API가 깔끔해 자동화·AI 에이전트 연동에 유리 |
 | **업그레이드 부담** | 메이저 버전 업그레이드 시 하이퍼바이저 전체 전환 부담 | 일반 Linux 패키지 업데이트 흐름과 동일 |
 
+![Proxmox VE와 Incus(Ubuntu LTS 호스트) 비교 요약](../../assets/images/posts/2026/12/proxmox-vs-incus.png)
+
 결정적인 이유는 세 가지였다.
 
 1. **호스트 OS의 자유도와 단순함**
@@ -67,13 +69,7 @@ Incus 생태계에는 아예 호스트 OS까지 불변(Immutable) 어플라이�
 
 이번 마이그레이션에서는 기존에 단일 호스트에 혼재되어 있던 역할을 **Incus 기반 3개 인스턴스**로 분리했다. 호스트는 유선 네트워크 브리지(`br0`)와 Incus 데몬만 유지하고, 모든 실제 워크로드는 인스턴스 안으로 옮겼다.
 
-```text
-[ Bare Metal Host (Ubuntu LTS + Incus + br0) ]
-  │
-  ├── [ LXC: tailscale ]   : 외부 접속용 서브넷 라우터
-  ├── [ LXC: home-infra ]  : 내부 DNS (AdGuard Home) + Cloudflare Tunnel (cloudflared)
-  └── [ KVM VM: dokploy ]  : 앱 배포 플랫폼 (Dokploy + Traefik + Docker)
-```
+![Incus 기반 단일 노드 홈서버 3분리 아키텍처: tailscale LXC, home-infra LXC, dokploy KVM VM](../../assets/images/posts/2026/12/incus-3-tier-architecture.png)
 
 각 인스턴스의 역할과 타입을 나눈 기준은 명확하다.
 
