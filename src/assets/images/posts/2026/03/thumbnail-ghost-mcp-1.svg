@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0c29"></stop>
+      <stop offset="50%" style="stop-color:#302b63"></stop>
+      <stop offset="100%" style="stop-color:#24243e"></stop>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#a855f7"></stop>
+      <stop offset="100%" style="stop-color:#6366f1"></stop>
+    </linearGradient>
+    <linearGradient id="ghostGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.95"></stop>
+      <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:0.9"></stop>
+    </linearGradient>
+    <linearGradient id="mcpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7"></stop>
+      <stop offset="100%" style="stop-color:#ec4899"></stop>
+    </linearGradient>
+    <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"></stop>
+      <stop offset="100%" style="stop-color:#06b6d4"></stop>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"></feGaussianBlur>
+      <feMerge>
+        <feMergeNode in="coloredBlur"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"></feGaussianBlur>
+      <feMerge>
+        <feMergeNode in="coloredBlur"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1200" height="800" fill="url(#bg)"></rect>
+
+  
+  <g opacity="0.04">
+    <line x1="60" y1="0" x2="60" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="120" y1="0" x2="120" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="180" y1="0" x2="180" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="240" y1="0" x2="240" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="300" y1="0" x2="300" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="360" y1="0" x2="360" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="420" y1="0" x2="420" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="480" y1="0" x2="480" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="540" y1="0" x2="540" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="600" y1="0" x2="600" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="660" y1="0" x2="660" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="720" y1="0" x2="720" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="780" y1="0" x2="780" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="840" y1="0" x2="840" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="900" y1="0" x2="900" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="960" y1="0" x2="960" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="1020" y1="0" x2="1020" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="1080" y1="0" x2="1080" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="1140" y1="0" x2="1140" y2="800" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="60" x2="1200" y2="60" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="120" x2="1200" y2="120" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="180" x2="1200" y2="180" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="240" x2="1200" y2="240" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="300" x2="1200" y2="300" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="360" x2="1200" y2="360" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="420" x2="1200" y2="420" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="480" x2="1200" y2="480" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="540" x2="1200" y2="540" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="600" x2="1200" y2="600" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="660" x2="1200" y2="660" stroke="white" stroke-width="1"></line>
+    <line x1="0" y1="720" x2="1200" y2="720" stroke="white" stroke-width="1"></line>
+  </g>
+
+  
+  <circle cx="120" cy="150" r="250" fill="#a855f7" opacity="0.04"></circle>
+  <circle cx="1080" cy="650" r="300" fill="#6366f1" opacity="0.04"></circle>
+  <circle cx="950" cy="120" r="180" fill="#ec4899" opacity="0.025"></circle>
+
+  
+
+  
+  <g transform="translate(210, 220)" filter="url(#softGlow)">
+    <path d="M0,130 C0,58 58,0 130,0 C202,0 260,58 260,130 L260,240 L217,218 L174,240 L130,218 L86,240 L43,218 L0,240 Z" fill="url(#ghostGrad)" opacity="0.9"></path>
+    <circle cx="92" cy="120" r="24" fill="#302b63"></circle>
+    <circle cx="168" cy="120" r="24" fill="#302b63"></circle>
+    <circle cx="97" cy="114" r="9" fill="white"></circle>
+    <circle cx="173" cy="114" r="9" fill="white"></circle>
+    
+    <text x="130" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#94a3b8" text-anchor="middle">Ghost CMS</text>
+  </g>
+
+  
+  <g filter="url(#glow)">
+    <line x1="500" y1="330" x2="620" y2="330" stroke="url(#accent)" stroke-width="2.5" stroke-dasharray="8,5" opacity="0.5"></line>
+    <line x1="500" y1="360" x2="620" y2="360" stroke="url(#accent)" stroke-width="2.5" stroke-dasharray="8,5" opacity="0.5"></line>
+    <line x1="500" y1="390" x2="620" y2="390" stroke="url(#accent)" stroke-width="2.5" stroke-dasharray="8,5" opacity="0.5"></line>
+    <polygon points="615,323 632,330 615,337" fill="#a855f7" opacity="0.6"></polygon>
+    <polygon points="615,353 632,360 615,367" fill="#a855f7" opacity="0.6"></polygon>
+    <polygon points="615,383 632,390 615,397" fill="#a855f7" opacity="0.6"></polygon>
+  </g>
+
+  
+  <g transform="translate(640, 270)">
+    <rect x="0" y="0" width="180" height="180" rx="24" fill="url(#mcpGrad)" opacity="0.12" stroke="url(#mcpGrad)" stroke-width="2"></rect>
+    <text x="90" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#e2e8f0" text-anchor="middle" letter-spacing="5">MCP</text>
+    <text x="90" y="105" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#a78bfa" text-anchor="middle">54 Tools</text>
+    
+    <g opacity="0.45">
+      <circle cx="28" cy="140" r="3.5" fill="#a855f7"></circle>
+      <circle cx="46" cy="140" r="3.5" fill="#a855f7"></circle>
+      <circle cx="64" cy="140" r="3.5" fill="#c084fc"></circle>
+      <circle cx="82" cy="140" r="3.5" fill="#c084fc"></circle>
+      <circle cx="100" cy="140" r="3.5" fill="#c084fc"></circle>
+      <circle cx="118" cy="140" r="3.5" fill="#e879f9"></circle>
+      <circle cx="136" cy="140" r="3.5" fill="#e879f9"></circle>
+      <circle cx="154" cy="140" r="3.5" fill="#e879f9"></circle>
+    </g>
+    
+    <text x="90" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#94a3b8" text-anchor="middle">Server</text>
+  </g>
+
+  
+  <g filter="url(#glow)">
+    <line x1="840" y1="330" x2="910" y2="310" stroke="url(#aiGrad)" stroke-width="2.5" stroke-dasharray="8,5" opacity="0.5"></line>
+    <line x1="840" y1="360" x2="910" y2="360" stroke="url(#aiGrad)" stroke-width="2.5" stroke-dasharray="8,5" opacity="0.5"></line>
+    <line x1="840" y1="390" x2="910" y2="410" stroke="url(#aiGrad)" stroke-width="2.5" stroke-dasharray="8,5" opacity="0.5"></line>
+  </g>
+
+  
+  <g transform="translate(920, 270)" filter="url(#softGlow)">
+    <rect x="0" y="0" width="180" height="180" rx="24" fill="url(#aiGrad)" opacity="0.12" stroke="url(#aiGrad)" stroke-width="2"></rect>
+    
+    <circle cx="90" cy="68" r="28" fill="none" stroke="#6366f1" stroke-width="2" opacity="0.6"></circle>
+    <circle cx="90" cy="68" r="13" fill="#6366f1" opacity="0.3"></circle>
+    <line x1="90" y1="40" x2="90" y2="24" stroke="#6366f1" stroke-width="2" opacity="0.5"></line>
+    <line x1="68" y1="52" x2="55" y2="40" stroke="#6366f1" stroke-width="2" opacity="0.5"></line>
+    <line x1="112" y1="52" x2="125" y2="40" stroke="#6366f1" stroke-width="2" opacity="0.5"></line>
+    <line x1="68" y1="84" x2="55" y2="96" stroke="#6366f1" stroke-width="2" opacity="0.5"></line>
+    <line x1="112" y1="84" x2="125" y2="96" stroke="#6366f1" stroke-width="2" opacity="0.5"></line>
+    <circle cx="90" cy="24" r="4.5" fill="#06b6d4" opacity="0.8"></circle>
+    <circle cx="55" cy="40" r="4.5" fill="#06b6d4" opacity="0.8"></circle>
+    <circle cx="125" cy="40" r="4.5" fill="#06b6d4" opacity="0.8"></circle>
+    <circle cx="55" cy="96" r="4.5" fill="#06b6d4" opacity="0.8"></circle>
+    <circle cx="125" cy="96" r="4.5" fill="#06b6d4" opacity="0.8"></circle>
+    <text x="90" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#e2e8f0" text-anchor="middle">AI Agent</text>
+    <text x="90" y="155" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#67e8f9" text-anchor="middle">Claude Code</text>
+    
+    <text x="90" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#94a3b8" text-anchor="middle">Vibe Coding</text>
+  </g>
+
+  
+  <text x="600" y="610" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="44" font-weight="800" fill="white" text-anchor="middle" letter-spacing="-1">
+    Ghost MCP Server
+  </text>
+  <text x="600" y="660" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="22" fill="#a78bfa" text-anchor="middle" letter-spacing="2">
+    AI + Ghost CMS = Vibe Coding
+  </text>
+
+  
+  <rect x="420" y="690" width="360" height="3" rx="1.5" fill="url(#accent)" opacity="0.5"></rect>
+
+  
+  <g transform="translate(465, 710)">
+    <rect x="0" y="0" width="55" height="26" rx="13" fill="#a855f7" opacity="0.15" stroke="#a855f7" stroke-width="1" stroke-opacity="0.3"></rect>
+    <text x="27.5" y="17" font-family="system-ui, sans-serif" font-size="12" fill="#c4b5fd" text-anchor="middle">AI</text>
+  </g>
+  <g transform="translate(530, 710)">
+    <rect x="0" y="0" width="65" height="26" rx="13" fill="#6366f1" opacity="0.15" stroke="#6366f1" stroke-width="1" stroke-opacity="0.3"></rect>
+    <text x="32.5" y="17" font-family="system-ui, sans-serif" font-size="12" fill="#a5b4fc" text-anchor="middle">MCP</text>
+  </g>
+  <g transform="translate(605, 710)">
+    <rect x="0" y="0" width="75" height="26" rx="13" fill="#ec4899" opacity="0.15" stroke="#ec4899" stroke-width="1" stroke-opacity="0.3"></rect>
+    <text x="37.5" y="17" font-family="system-ui, sans-serif" font-size="12" fill="#f9a8d4" text-anchor="middle">Ghost</text>
+  </g>
+</svg>
