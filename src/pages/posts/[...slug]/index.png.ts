@@ -5,6 +5,7 @@ import satori from "satori";
 import sharp from "sharp";
 import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
 import { getPostSlug } from "@/utils/getPostPaths";
+import { getPostsByLocale } from "@/utils/i18nPosts";
 import { postFilter } from "@/utils/postFilter";
 import config from "@/config";
 
@@ -14,7 +15,9 @@ export async function getStaticPaths() {
   }
 
   const posts = await getCollection("posts").then(p =>
-    p.filter(post => postFilter(post) && !post.data.ogImage)
+    getPostsByLocale(p, "ko").filter(
+      post => postFilter(post) && !post.data.ogImage
+    )
   );
 
   return posts.map(post => ({

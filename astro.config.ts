@@ -29,11 +29,18 @@ export default defineConfig({
     sitemap({
       filter: page =>
         config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
+      i18n: {
+        defaultLocale: "ko",
+        locales: {
+          ko: "ko-KR",
+          en: "en-US",
+        },
+      },
     }),
     inlineTocDeprecation(),
   ],
   i18n: {
-    locales: ["ko"],
+    locales: ["ko", "en"],
     defaultLocale: "ko",
     routing: {
       prefixDefaultLocale: false,

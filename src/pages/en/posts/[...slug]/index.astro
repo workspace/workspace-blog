@@ -1,0 +1,12 @@
+---
+import PostDetailView from "@/views/PostDetailView.astro";
+import { getPostDetailPaths } from "@/utils/getLocaleStaticPaths";
+
+export async function getStaticPaths() {
+  return getPostDetailPaths("en");
+}
+
+const { post, prevPost, nextPost, alternateUrls } = Astro.props;
+---
+
+<PostDetailView {post} {prevPost} {nextPost} {alternateUrls} />

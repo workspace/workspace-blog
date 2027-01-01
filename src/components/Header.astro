@@ -9,12 +9,23 @@ import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconX from "@/assets/icons/IconX.svg";
 import LinkButton from "./LinkButton.astro";
 import { stripBase, stripLocale } from "@/utils/withBase";
-import { useTranslations } from "@/i18n";
+import {
+  getAlternateLocale,
+  normalizeLocale,
+  useTranslations,
+  type Locale,
+} from "@/i18n";
 import config from "@/config";
 
-const { site, features } = config;
+type Props = {
+  alternateUrls?: Partial<Record<Locale, string>>;
+};
 
-const locale = Astro.currentLocale ?? config.site.lang;
+const { alternateUrls } = Astro.props;
+const { features } = config;
+
+const locale = normalizeLocale(Astro.currentLocale ?? config.site.lang);
+const targetLocale = getAlternateLocale(locale);
 const t = useTranslations(locale);
 
 // Strip the base prefix so isActive comparisons work regardless of deploy subdirectory.
@@ -32,6 +43,24 @@ const isActive = (path: string) => {
   const pathArray = path.split("/").filter(p => p.trim());
   return currentPath === path || currentPathArray[0] === pathArray[0];
 };
+
+function resolveSwitchHref(): string {
+  const explicitTarget = alternateUrls?.[targetLocale];
+  if (explicitTarget) return explicitTarget;
+
+  if (currentPath === "/" || currentPath === "/404") {
+    return getRelativeLocaleUrl(targetLocale, "");
+  }
+  if (currentPath.startsWith("/posts")) {
+    return getRelativeLocaleUrl(targetLocale, "posts");
+  }
+  if (currentPath.startsWith("/tags")) {
+    return getRelativeLocaleUrl(targetLocale, "tags");
+  }
+  return getRelativeLocaleUrl(targetLocale, currentPath.replace(/^\/+/, ""));
+}
+
+const switchHref = resolveSwitchHref();
 ---
 
 <a
@@ -52,7 +81,7 @@ const isActive = (path: string) => {
       href={getRelativeLocaleUrl(locale, "")}
       class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
     >
-      {site.title}
+      {t.site.title}
     </a>
     <nav
       id="nav-menu"
@@ -122,6 +151,22 @@ const isActive = (path: string) => {
             </li>
           )
         }
+        <li class="col-span-2 flex items-center justify-center">
+          <a
+            href={switchHref}
+            hreflang={targetLocale}
+            data-astro-reload
+            aria-label={t.a11y.switchLanguage}
+            title={t.a11y.switchLanguage}
+            data-umami-event="language-switch"
+            data-umami-event-from={locale}
+            data-umami-event-to={targetLocale}
+            data-umami-event-path={currentPath}
+            class="border-border hover:border-accent hover:text-accent inline-flex items-center justify-center rounded border px-2 py-0.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors"
+          >
+            {t.a11y.switchLanguageLabel}
+          </a>
+        </li>
         {
           features.search !== false && (
             <li class="col-span-1 flex items-center justify-center">

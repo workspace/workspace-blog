@@ -1,6 +1,10 @@
 import type { UIStrings } from "../types";
 
 export default {
+  site: {
+    title: "류기민의 작업공간",
+    description: "안녕하세요. 일상과 생각을 기록합니다.",
+  },
   nav: {
     home: "홈",
     posts: "글",
@@ -22,6 +26,11 @@ export default {
     editPage: "페이지 수정",
     previousPost: "이전 글",
     nextPost: "다음 글",
+    copyCode: "복사",
+    copiedCode: "복사됨",
+    zoomImage: "이미지 확대",
+    imagePreview: "이미지 미리보기",
+    closeImagePreview: "이미지 미리보기 닫기",
   },
   pagination: {
     prev: "이전",
@@ -29,6 +38,9 @@ export default {
     page: "페이지",
   },
   home: {
+    heroBio:
+      "안녕하세요. 일상과 생각을 기록합니다. Android, Jetpack Compose, 홈서버, 그리고 AI와 함께 만드는 개발기를 공유합니다.",
+    mainCategories: "주요 카테고리",
     socialLinks: "소셜 링크",
     featured: "추천 글",
     popularPosts: "인기글",
@@ -61,6 +73,8 @@ export default {
     openMenu: "메뉴 열기",
     closeMenu: "메뉴 닫기",
     toggleTheme: "테마 전환",
+    switchLanguage: "English 버전으로 전환",
+    switchLanguageLabel: "EN",
     searchPlaceholder: "글 검색...",
     noResults: "검색 결과가 없습니다",
     goToPreviousPage: "이전 페이지로 이동",

@@ -1,6 +1,11 @@
 import type { UIStrings } from "../types";
 
 export default {
+  site: {
+    title: "Kimin Ryu's Workspace",
+    description:
+      "Notes on software engineering, self-hosted home servers, and building with AI.",
+  },
   nav: {
     home: "Home",
     posts: "Posts",
@@ -22,6 +27,11 @@ export default {
     editPage: "Edit page",
     previousPost: "Previous Post",
     nextPost: "Next Post",
+    copyCode: "Copy",
+    copiedCode: "Copied",
+    zoomImage: "Zoom image",
+    imagePreview: "Image preview",
+    closeImagePreview: "Close image preview",
   },
   pagination: {
     prev: "Prev",
@@ -29,6 +39,9 @@ export default {
     page: "Page",
   },
   home: {
+    heroBio:
+      "Hi, I'm Kimin Ryu. I share notes on Android, Jetpack Compose, self-hosted home servers, and building projects with AI.",
+    mainCategories: "Topics",
     socialLinks: "Social Links",
     featured: "Featured",
     popularPosts: "Popular Posts",
@@ -61,6 +74,8 @@ export default {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     toggleTheme: "Toggle theme",
+    switchLanguage: "Switch to Korean (한국어)",
+    switchLanguageLabel: "한국어",
     searchPlaceholder: "Search posts...",
     noResults: "No results found",
     goToPreviousPage: "Go to previous page",
