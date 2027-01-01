@@ -1,6 +1,12 @@
 ---
 import Layout from "./Layout.astro";
 import config from "@/config";
+import {
+  LOCALE_BCP47_MAP,
+  normalizeLocale,
+  useTranslations,
+  type Locale,
+} from "@/i18n";
 
 type Props = {
   title?: string;
@@ -9,17 +15,28 @@ type Props = {
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
+  alternateUrls?: Partial<Record<Locale, string>>;
 };
 
 const { site } = config;
+const locale = normalizeLocale(Astro.currentLocale ?? site.lang);
+const t = useTranslations(locale);
 
-const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
-  Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  canonicalURL,
+  pubDatetime,
+  modDatetime,
+  alternateUrls,
+} = Astro.props;
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  headline: title ?? site.title,
+  inLanguage: LOCALE_BCP47_MAP[locale],
+  headline: title ?? t.site.title,
   image: ogImage,
   ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
@@ -40,7 +57,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
 );
 ---
 
-<Layout {title} {description} {ogImage} {canonicalURL}>
+<Layout {title} {description} {ogImage} {canonicalURL} {alternateUrls}>
   <Fragment slot="head">
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />

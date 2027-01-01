@@ -3,15 +3,38 @@
 // your own tags here: analytics, site verification, extra <meta> or
 // <link>, stylesheets. This file is yours: AstroPaper never changes it
 // after release.
+import { normalizeLocale, type Locale } from "@/i18n";
+
 type Props = {
   title: string;
   description: string;
+  locale?: Locale;
 };
+
+const locale = normalizeLocale(Astro.props.locale ?? Astro.currentLocale);
 ---
+
+<script is:inline>
+  window.umamiBeforeSend = function (_type, payload) {
+    if (!payload || typeof payload !== "object") return payload;
+    var rawUrl =
+      typeof payload.url === "string" ? payload.url : window.location.pathname;
+    var pathname = rawUrl;
+    try {
+      pathname = new URL(rawUrl, window.location.origin).pathname;
+    } catch {
+      // keep raw pathname fallback
+    }
+    var activeLocale =
+      pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ko";
+    return Object.assign({}, payload, { tag: activeLocale });
+  };
+</script>
 
 <script
   is:inline
   defer
   src="https://analytics.ryukim.in/script.js"
   data-website-id="4ca34c58-ca13-4291-8094-356b899b0102"
-></script>
+  data-tag={locale}
+  data-before-send="umamiBeforeSend"></script>

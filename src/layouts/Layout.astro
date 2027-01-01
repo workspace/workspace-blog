@@ -3,6 +3,12 @@ import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath } from "@/utils/withBase";
+import {
+  LOCALE_OG_MAP,
+  normalizeLocale,
+  useTranslations,
+  type Locale,
+} from "@/i18n";
 import config from "@/config";
 import "@/styles/global.css";
 import CustomHead from "@/custom/Head.astro";
@@ -13,25 +19,41 @@ type Props = {
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
+  alternateUrls?: Partial<Record<Locale, string>>;
 };
 
 const { site } = config;
+const locale = normalizeLocale(Astro.currentLocale ?? site.lang);
+const t = useTranslations(locale);
+const siteTitle = t.site.title;
+const siteDescription = t.site.description;
 
 const {
-  title = site.title,
-  description = site.description,
+  title = siteTitle,
+  description = siteDescription,
   ogImage = resolveDefaultOgImagePath(config),
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
+  alternateUrls,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
-const rssHref = getAssetPath("rss.xml");
+const rssHref =
+  locale === "en" ? getAssetPath("en/rss.xml") : getAssetPath("rss.xml");
+
+const alternateEntries = alternateUrls
+  ? (Object.entries(alternateUrls).filter(([, href]) => Boolean(href)) as [
+      Locale,
+      string,
+    ][])
+  : [];
+
+const xDefaultHref = alternateUrls?.ko ?? alternateUrls?.en;
 ---
 
 <!doctype html>
 <html
   dir={site.dir ?? "ltr"}
-  lang={Astro.currentLocale ?? site.lang}
+  lang={locale}
   class="overflow-y-scroll motion-safe:scroll-smooth"
 >
   <head>
@@ -39,6 +61,24 @@ const rssHref = getAssetPath("rss.xml");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href={getAssetPath("favicon.png")} />
     <link rel="canonical" href={canonicalURL} />
+    {
+      alternateEntries.map(([altLocale, altPath]) => (
+        <link
+          rel="alternate"
+          hreflang={altLocale}
+          href={new URL(altPath, Astro.site ?? Astro.url).href}
+        />
+      ))
+    }
+    {
+      xDefaultHref && alternateEntries.length > 0 && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(xDefaultHref, Astro.site ?? Astro.url).href}
+        />
+      )
+    }
     <meta name="generator" content={Astro.generator} />
 
     <!-- Font -->
@@ -56,7 +96,18 @@ const rssHref = getAssetPath("rss.xml");
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.title} />
+    <meta property="og:locale" content={LOCALE_OG_MAP[locale]} />
+    {
+      alternateEntries
+        .filter(([altLocale]) => altLocale !== locale)
+        .map(([altLocale]) => (
+          <meta
+            property="og:locale:alternate"
+            content={LOCALE_OG_MAP[altLocale]}
+          />
+        ))
+    }
+    <meta property="og:site_name" content={siteTitle} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
@@ -73,7 +124,7 @@ const rssHref = getAssetPath("rss.xml");
     <link
       rel="alternate"
       type="application/rss+xml"
-      title={site.title}
+      title={siteTitle}
       href={new URL(rssHref, Astro.site)}
     />
 
@@ -113,7 +164,7 @@ const rssHref = getAssetPath("rss.xml");
 
     <ClientRouter />
 
-    <CustomHead {title} {description} />
+    <CustomHead {title} {description} {locale} />
   </head>
   <body
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"

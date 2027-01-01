@@ -1,0 +1,178 @@
+---
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import IconRss from "@/assets/icons/IconRss.svg";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Socials from "@/components/Socials.astro";
+import Card from "@/components/Card.astro";
+import LinkButton from "@/components/LinkButton.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getPopularPosts } from "@/utils/getPopularPosts";
+import { getUniqueTags } from "@/utils/getUniqueTags";
+import { getPostsByLocale, getStaticAlternateUrls } from "@/utils/i18nPosts";
+import { getAssetPath } from "@/utils/withBase";
+import { normalizeLocale, useTranslations } from "@/i18n";
+import config from "@/config";
+
+const { socials, posts: postsConfig } = config;
+
+const locale = normalizeLocale(Astro.currentLocale ?? config.site.lang);
+const t = useTranslations(locale);
+const alternateUrls = getStaticAlternateUrls("");
+
+const allPosts = await getCollection("posts");
+const localePosts = getPostsByLocale(allPosts, locale);
+const sortedPosts = getSortedPosts(localePosts);
+const popularPosts = await getPopularPosts(allPosts, 5, locale);
+const recentPosts = sortedPosts.slice(0, postsConfig.perIndex);
+const recentPostIds = new Set(recentPosts.map(({ id }) => id));
+const homePath = getRelativeLocaleUrl(locale, "");
+const rssHref =
+  locale === "en" ? getAssetPath("en/rss.xml") : getAssetPath("rss.xml");
+
+const existingTags = getUniqueTags(sortedPosts);
+const preferredTopicSlugs =
+  locale === "ko"
+    ? ["android", "development", "life", "ai"]
+    : ["home-server", "incus", "dokploy", "development", "ai"];
+
+const preferredTopics = preferredTopicSlugs
+  .map(slug => existingTags.find(item => item.tag === slug))
+  .filter((item): item is { tag: string; tagName: string } => Boolean(item));
+
+const heroTopics =
+  preferredTopics.length > 0 ? preferredTopics : existingTags.slice(0, 4);
+---
+
+<Layout {alternateUrls}>
+  <Header {alternateUrls} />
+  <main
+    id="main-content"
+    data-layout="index"
+    data-home-path={homePath}
+    class="app-layout my-1"
+  >
+    <section id="hero" class="border-border border-b pt-8 pb-6">
+      <div class="flex items-center gap-4">
+        <img
+          src="/images/kimin.png"
+          alt="Kimin Ryu"
+          width="64"
+          height="64"
+          class="border-border h-16 w-16 rounded-full border object-cover"
+        />
+        <div>
+          <h1 class="my-2 inline-block text-3xl font-bold sm:my-4 sm:text-4xl">
+            {t.site.title}
+          </h1>{" "}
+          <a
+            target="_blank"
+            href={rssHref}
+            class="inline-block"
+            aria-label="RSS Feed"
+            title="RSS Feed"
+          >
+            <IconRss
+              width={20}
+              height={20}
+              class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
+            />
+            <span class="sr-only">RSS Feed</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-4">{t.home.heroBio}</p>
+      {
+        heroTopics.length > 0 && (
+          <p class="mt-2">
+            {t.home.mainCategories}:{" "}
+            {heroTopics.map((topic, index) => (
+              <>
+                {index > 0 && " · "}
+                <LinkButton
+                  class="hover:text-accent underline decoration-dashed underline-offset-4"
+                  href={getRelativeLocaleUrl(locale, `tags/${topic.tag}`)}
+                >
+                  {topic.tagName}
+                </LinkButton>
+              </>
+            ))}
+          </p>
+        )
+      }
+      {
+        socials.length > 0 && (
+          <div class="mt-4 flex max-sm:flex-col sm:items-center">
+            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
+              {t.home.socialLinks}:
+            </div>
+            <Socials />
+          </div>
+        )
+      }
+    </section>
+
+    {
+      popularPosts.length > 0 && (
+        <section
+          id="popular-posts"
+          class:list={[
+            "pt-12 pb-6",
+            { "border-border border-b": recentPosts.length > 0 },
+          ]}
+        >
+          <h2 class="text-2xl font-semibold tracking-wide">
+            {t.home.popularPosts}
+          </h2>
+          <ul>
+            {popularPosts.map(data => (
+              <Card
+                variant="h3"
+                enableTransition={!recentPostIds.has(data.id)}
+                {...data}
+              />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      recentPosts.length > 0 && (
+        <section id="recent-posts" class="pt-12 pb-6">
+          <h2 class="text-2xl font-semibold tracking-wide">
+            {t.home.recentPosts}
+          </h2>
+          <ul>
+            {recentPosts.map(data => (
+              <Card variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="my-8 text-center">
+      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+        {t.home.allPosts}
+        <IconArrowRight class="inline-block rtl:-rotate-180" />
+      </LinkButton>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
+      ?.dataset;
+    const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    if (indexLayout?.layout) {
+      sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
+    }
+  });
+</script>

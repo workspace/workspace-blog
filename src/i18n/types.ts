@@ -1,4 +1,8 @@
 export interface UIStrings {
+  site: {
+    title: string;
+    description: string;
+  };
   nav: {
     home: string;
     posts: string;
@@ -21,6 +25,11 @@ export interface UIStrings {
     editPage: string;
     previousPost: string;
     nextPost: string;
+    copyCode: string;
+    copiedCode: string;
+    zoomImage: string;
+    imagePreview: string;
+    closeImagePreview: string;
   };
   pagination: {
     prev: string;
@@ -28,6 +37,8 @@ export interface UIStrings {
     page: string;
   };
   home: {
+    heroBio: string;
+    mainCategories: string;
     socialLinks: string;
     featured: string;
     popularPosts: string;
@@ -61,6 +72,8 @@ export interface UIStrings {
     openMenu: string;
     closeMenu: string;
     toggleTheme: string;
+    switchLanguage: string;
+    switchLanguageLabel: string;
     searchPlaceholder: string;
     noResults: string;
     goToPreviousPage: string;
